@@ -1,0 +1,9 @@
+import axios, { AxiosInstance } from 'axios';
+
+const api: AxiosInstance = axios.create({ baseURL: process.env.REACT_APP_API_URL || 'http://localhost:4000/api' });
+api.interceptors.request.use(cfg => {
+  const t = localStorage.getItem('token');
+  if (t) cfg.headers.Authorization = `Bearer ${t}`;
+  return cfg;
+});
+export default api;
